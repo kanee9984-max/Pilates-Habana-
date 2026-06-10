@@ -1,0 +1,602 @@
+/* =========================================================
+   Vedado Pilates — design tokens
+   ========================================================= */
+:root {
+  /* Color */
+  --cream:        #F6F1E6;
+  --cream-deep:   #ECE2D0;
+  --cream-card:   #FBF8F1;
+  --ink:          #2E2A21;
+  --ink-soft:     #6B6354;
+  --sage:         #54624A;
+  --sage-deep:    #3C4534;
+  --sage-soft:    #9CAE8B;
+  --clay:         #BD7A52;
+  --clay-deep:    #A4623C;
+  --sand:         #DAC9AE;
+
+  /* Type */
+  --font-display: "Fraunces", serif;
+  --font-script:  "Cormorant Garamond", serif;
+  --font-body:    "Work Sans", sans-serif;
+
+  /* Layout */
+  --max-width: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --radius: 18px;
+}
+
+/* =========================================================
+   Base
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg { display: block; max-width: 100%; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 1.05;
+  margin: 0;
+  color: var(--sage-deep);
+}
+
+p { line-height: 1.65; margin: 0; }
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--clay);
+  outline-offset: 3px;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: var(--clay-deep);
+  margin: 0 0 0.75rem;
+}
+.eyebrow--light { color: var(--sand); }
+
+.script-line {
+  font-family: var(--font-script);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.3rem, 3vw, 1.85rem);
+  color: var(--clay-deep);
+  margin: 0.6rem 0 1.75rem;
+}
+.script-line--dark { color: var(--clay-deep); }
+.script-line--light { color: var(--sand); }
+
+.section-title {
+  font-size: clamp(1.9rem, 4.2vw, 3rem);
+  margin-bottom: 1rem;
+}
+.section-title--light { color: var(--cream); }
+
+/* =========================================================
+   Buttons
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  padding: 0.95rem 1.85rem;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  cursor: pointer;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+
+.btn--primary {
+  background: var(--sage-deep);
+  color: var(--cream);
+}
+.btn--primary:hover { background: var(--sage); }
+
+.btn--ghost {
+  background: transparent;
+  color: var(--sage-deep);
+  border-color: var(--sage-deep);
+}
+.btn--ghost:hover { background: var(--sage-deep); color: var(--cream); }
+
+.btn--light {
+  background: var(--cream);
+  color: var(--sage-deep);
+}
+.btn--light:hover { background: var(--clay); color: var(--cream); }
+
+.btn--block { width: 100%; }
+
+.btn__icon { flex-shrink: 0; }
+
+/* =========================================================
+   Nav
+   ========================================================= */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem var(--gutter);
+  background: rgba(246, 241, 230, 0.86);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(60, 69, 52, 0.08);
+}
+
+.nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--sage-deep);
+  text-decoration: none;
+}
+.nav__brand-mark { color: var(--clay-deep); display: inline-flex; }
+
+.nav__cta {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--cream);
+  background: var(--clay-deep);
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  transition: background 0.18s ease, transform 0.18s ease;
+  white-space: nowrap;
+}
+.nav__cta:hover { background: var(--sage-deep); transform: translateY(-2px); }
+
+/* =========================================================
+   Hero
+   ========================================================= */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  padding: clamp(3rem, 8vw, 6rem) var(--gutter) clamp(2rem, 6vw, 4rem);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.hero__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.45;
+  z-index: -1;
+}
+.hero__blob--one {
+  width: 420px; height: 420px;
+  background: var(--sage-soft);
+  top: -120px; right: -100px;
+}
+.hero__blob--two {
+  width: 320px; height: 320px;
+  background: var(--sand);
+  bottom: -80px; left: -80px;
+}
+
+.hero__content { max-width: 560px; }
+
+.hero__title {
+  font-size: clamp(3.5rem, 12vw, 7.5rem);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.hero__pose {
+  color: var(--sage-deep);
+  justify-self: center;
+  width: min(100%, 320px);
+}
+
+/* =========================================================
+   Intro strip
+   ========================================================= */
+.intro {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter);
+  text-align: center;
+}
+.intro p {
+  font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+  color: var(--ink-soft);
+}
+
+/* =========================================================
+   Breath signature section
+   ========================================================= */
+.breath {
+  background: var(--sage-deep);
+  color: var(--cream);
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding: clamp(3rem, 8vw, 6rem) var(--gutter);
+}
+
+.breath__copy {
+  color: var(--sand);
+  font-size: 1.05rem;
+  max-width: 46ch;
+}
+
+.breath__dial {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.dial {
+  position: relative;
+  width: clamp(180px, 28vw, 280px);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dial__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(246, 241, 230, 0.35);
+}
+.dial__ring--outer {
+  animation: breathe 8s ease-in-out infinite;
+}
+.dial__ring--mid {
+  inset: 14%;
+  border-color: rgba(246, 241, 230, 0.5);
+  background: rgba(246, 241, 230, 0.06);
+  animation: breathe 8s ease-in-out infinite;
+  animation-delay: 0.15s;
+}
+
+.dial__core {
+  position: relative;
+  z-index: 1;
+  width: 58%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--sage-deep);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.dial__number {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  line-height: 1;
+}
+.dial__label {
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-top: 0.25rem;
+}
+
+.dial__cue {
+  font-family: var(--font-script);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: var(--sand);
+  min-height: 1.6em;
+  transition: opacity 0.4s ease;
+}
+
+@keyframes breathe {
+  0%   { transform: scale(0.86); }
+  50%  { transform: scale(1); }
+  100% { transform: scale(0.86); }
+}
+
+/* =========================================================
+   Benefits
+   ========================================================= */
+.benefits {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: clamp(3rem, 8vw, 6rem) var(--gutter);
+  text-align: center;
+}
+.benefits .section-title { max-width: 24ch; margin-inline: auto; }
+
+.benefits__grid {
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.benefit-card {
+  background: var(--cream-card);
+  border-radius: var(--radius);
+  padding: 2rem 1.5rem;
+  text-align: left;
+  border: 1px solid rgba(60, 69, 52, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.benefit-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(60, 69, 52, 0.08);
+}
+
+.benefit-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--cream-deep);
+  color: var(--sage-deep);
+  margin-bottom: 1.1rem;
+}
+
+.benefit-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+.benefit-card p {
+  color: var(--ink-soft);
+  font-size: 0.97rem;
+}
+
+/* =========================================================
+   Schedule / ticket
+   ========================================================= */
+.schedule {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: clamp(3rem, 8vw, 6rem) var(--gutter);
+}
+
+.schedule__intro { text-align: center; max-width: 640px; margin: 0 auto; }
+
+.ticket {
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  display: grid;
+  grid-template-columns: 1.4fr auto 1fr;
+  align-items: stretch;
+  background: var(--cream-card);
+  border-radius: var(--radius);
+  border: 1px solid rgba(60, 69, 52, 0.08);
+  box-shadow: 0 18px 40px rgba(60, 69, 52, 0.07);
+  overflow: hidden;
+}
+
+.ticket__main { padding: clamp(1.75rem, 4vw, 2.75rem); }
+
+.ticket__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem 2rem;
+}
+.ticket__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+.ticket__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--cream-deep);
+  color: var(--sage-deep);
+}
+.ticket__label {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 0.15rem;
+}
+.ticket__value {
+  display: block;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--sage-deep);
+}
+
+.ticket__divider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 1.5rem 0;
+}
+.ticket__divider span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sand);
+}
+
+.ticket__side {
+  background: var(--clay);
+  color: var(--cream);
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.4rem;
+  text-align: left;
+}
+.ticket__heart { font-size: 1.4rem; margin: 0 0 0.25rem; }
+.ticket__price-label {
+  font-family: var(--font-script);
+  font-style: italic;
+  font-size: 1.2rem;
+}
+.ticket__price {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.35rem;
+  margin-bottom: 1rem;
+}
+.ticket__side .btn--primary { background: var(--sage-deep); }
+.ticket__side .btn--primary:hover { background: var(--sage); }
+
+/* =========================================================
+   Final CTA
+   ========================================================= */
+.cta-final {
+  background: var(--sage-deep);
+  color: var(--cream);
+  text-align: center;
+  padding: clamp(3.5rem, 9vw, 6.5rem) var(--gutter);
+}
+.cta-final .section-title { max-width: 18ch; margin: 0 auto 2rem; }
+
+/* =========================================================
+   Footer
+   ========================================================= */
+.footer {
+  background: var(--cream-deep);
+  color: var(--ink-soft);
+  text-align: center;
+  padding: clamp(2.5rem, 6vw, 4rem) var(--gutter) 2.5rem;
+}
+.footer__branch {
+  color: var(--sage);
+  max-width: 360px;
+  margin: 0 auto 1.5rem;
+}
+.footer__brand {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.4rem;
+  color: var(--sage-deep);
+}
+.footer__meta { margin-top: 0.4rem; font-size: 0.95rem; }
+.footer__contact {
+  display: inline-block;
+  margin-top: 1rem;
+  font-weight: 600;
+  color: var(--clay-deep);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+.footer__copy { margin-top: 2rem; font-size: 0.8rem; opacity: 0.75; }
+
+/* =========================================================
+   Reveal-on-scroll
+   ========================================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .hero__content { margin: 0 auto; }
+  .hero__actions { justify-content: center; }
+  .hero__pose { width: min(70%, 260px); margin: 0 auto; }
+
+  .breath {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .breath__copy { margin: 0 auto; }
+
+  .ticket {
+    grid-template-columns: 1fr;
+  }
+  .ticket__divider {
+    flex-direction: row;
+    justify-content: space-evenly;
+    padding: 0 1.5rem;
+  }
+  .ticket__side { align-items: center; text-align: center; }
+}
+
+@media (max-width: 520px) {
+  .nav__brand { font-size: 1rem; }
+  .nav__cta { padding: 0.5rem 1rem; font-size: 0.82rem; }
+}
+
+/* =========================================================
+   Reduced motion
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .dial__ring--outer,
+  .dial__ring--mid {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .btn:hover { transform: none; }
+}
